@@ -11,12 +11,13 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import https.com.newsapp.R
-import https.com.newsapp.SessionManager
-import https.com.newsapp.data.RetrofitInstance
+import https.com.newsapp.core.SessionManager
+import https.com.newsapp.core.RetrofitInstance
 import https.com.newsapp.data.repository.ProductRepositoryImpl
 import https.com.newsapp.databinding.FragmentHomeBinding
 import https.com.newsapp.domain.usecase.GetProductsUseCase
 import https.com.newsapp.presentation.home.adapter.ProductAdapter
+
 
 /**
  * Главный экран приложения после авторизации.
@@ -38,9 +39,7 @@ class HomeFragment : Fragment() {
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
@@ -59,16 +58,13 @@ class HomeFragment : Fragment() {
      * Настраивает Toolbar с приветствием и кнопкой выхода.
      */
     private fun setupToolbar() {
-        binding.toolbar.setNavigationOnClickListener {
-            // Можно добавить действие для навигации назад
-        }
-
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.action_logout -> {
                     performLogout()
                     true
                 }
+
                 else -> false
             }
         }
@@ -78,7 +74,11 @@ class HomeFragment : Fragment() {
      * Настраивает RecyclerView для отображения списка продуктов.
      */
     private fun setupRecyclerView() {
-        productAdapter = ProductAdapter()
+        // Создаем adapter с обработчиком клика
+        productAdapter = ProductAdapter { product ->
+            // При клике на продукт переходим на экран деталей
+            navigateToProductDetail(product.id)
+        }
 
         binding.recyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -95,9 +95,7 @@ class HomeFragment : Fragment() {
                     val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
 
                     // Загружаем следующую страницу когда достигли конца списка
-                    if ((visibleItemCount + firstVisibleItemPosition) >= totalItemCount
-                        && firstVisibleItemPosition >= 0
-                        && viewModel.canLoadMore()) {
+                    if ((visibleItemCount + firstVisibleItemPosition) >= totalItemCount && firstVisibleItemPosition >= 0 && viewModel.canLoadMore()) {
                         viewModel.loadMoreProducts()
                     }
                 }
@@ -143,10 +141,20 @@ class HomeFragment : Fragment() {
      * Настраивает слушателей для UI элементов.
      */
     private fun setupListeners() {
-        // Pull-to-refresh
+// Pull-to-refresh
         binding.swipeRefresh.setOnRefreshListener {
             viewModel.loadProducts()
         }
+    }
+
+    /**
+     * Переходит на экран детальной информации о продукте.
+     *
+     * @param productId ID продукта
+     */
+    private fun navigateToProductDetail(productId: Int) {
+        val action = HomeFragmentDirections.actionHomeFragmentToProductDetailFragment(productId)
+        findNavController().navigate(action)
     }
 
     /**

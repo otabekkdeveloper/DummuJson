@@ -1,6 +1,7 @@
 package https.com.newsapp.data.repository
 
 import https.com.newsapp.data.api.ProductApi
+import https.com.newsapp.data.model.Product
 import https.com.newsapp.data.model.ProductResponse
 import https.com.newsapp.domain.repository.ProductRepository
 import kotlinx.coroutines.Dispatchers
@@ -44,4 +45,33 @@ class ProductRepositoryImpl(
             Result.failure(e)
         }
     }
+
+    /**
+     * Получает детальную информацию о продукте по ID.
+     *
+     * @param productId ID продукта
+     * @return Result с полными данными Product или Exception
+     */
+    override suspend fun getProductById(
+        productId: Int
+    ): Result<Product> = withContext(Dispatchers.IO) {
+        try {
+            val response = productApi.getProductById(productId)
+
+            if (response.isSuccessful && response.body() != null) {
+                Result.success(response.body()!!)
+            } else {
+                val errorMessage = when (response.code()) {
+                    404 -> "Product not found"
+                    500 -> "Server error"
+                    else -> "Failed to load product: ${response.message()}"
+                }
+                Result.failure(Exception(errorMessage))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+
 }

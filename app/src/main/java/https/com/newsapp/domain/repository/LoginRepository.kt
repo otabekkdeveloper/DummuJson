@@ -1,4 +1,4 @@
-package https.com.newsapp.data.api
+package https.com.newsapp.domain.repository
 
 import https.com.newsapp.data.model.LoginResponse
 

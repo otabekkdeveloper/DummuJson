@@ -1,7 +1,8 @@
-package https.com.newsapp.data
+package https.com.newsapp.core
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import https.com.newsapp.data.api.AuthApi
 import https.com.newsapp.data.api.ProductApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

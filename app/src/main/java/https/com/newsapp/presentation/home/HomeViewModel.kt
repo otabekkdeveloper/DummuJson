@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import https.com.newsapp.SessionManager
+import https.com.newsapp.core.SessionManager
 import https.com.newsapp.data.model.Product
 import https.com.newsapp.domain.usecase.GetProductsUseCase
 import kotlinx.coroutines.launch

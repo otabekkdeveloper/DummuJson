@@ -1,8 +1,10 @@
 package https.com.newsapp.data.api
 
+import https.com.newsapp.data.model.Product
 import https.com.newsapp.data.model.ProductResponse
 import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
@@ -25,4 +27,17 @@ interface ProductApi {
         @Query("skip") skip: Int = 0,
         @Query("select") select: String = "title,price,thumbnail,rating,stock,brand,category"
     ): Response<ProductResponse>
+
+    /**
+     * Получает полную информацию о конкретном продукте по ID.
+     *
+     * @param productId ID продукта
+     * @return Response с полными данными продукта
+     */
+    @GET("products/{id}")
+    suspend fun getProductById(
+        @Path("id") productId: Int
+    ): Response<Product>
+
+
 }

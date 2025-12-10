@@ -1,18 +1,20 @@
 package https.com.newsapp.presentation.home.adapter
 
+import https.com.newsapp.data.model.Product
+import https.com.newsapp.databinding.ItemProductBinding
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import https.com.newsapp.data.model.Product
-import https.com.newsapp.databinding.ItemProductBinding
 
 /**
  * Адаптер для отображения списка продуктов в RecyclerView.
  * Использует DiffUtil для эффективного обновления списка.
  */
-class ProductAdapter : ListAdapter<Product, ProductAdapter.ProductViewHolder>(ProductDiffCallback()) {
+class ProductAdapter(
+    private val onProductClick: (Product) -> Unit
+) : ListAdapter<Product, ProductAdapter.ProductViewHolder>(ProductDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
         val binding = ItemProductBinding.inflate(
@@ -20,7 +22,7 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.ProductViewHolder>(Pr
             parent,
             false
         )
-        return ProductViewHolder(binding)
+        return ProductViewHolder(binding, onProductClick)
     }
 
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
@@ -31,7 +33,8 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.ProductViewHolder>(Pr
      * ViewHolder для отображения одного продукта.
      */
     class ProductViewHolder(
-        private val binding: ItemProductBinding
+        private val binding: ItemProductBinding,
+        private val onProductClick: (Product) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
         /**
@@ -55,6 +58,11 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.ProductViewHolder>(Pr
 
             product.stock?.let {
                 binding.tvProductStock.text = "Stock: $it units"
+            }
+
+            // Обработка клика на элемент
+            binding.root.setOnClickListener {
+                onProductClick(product)
             }
         }
     }

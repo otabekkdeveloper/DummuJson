@@ -5,9 +5,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import https.com.newsapp.SessionManager
+import https.com.newsapp.core.SessionManager
 import https.com.newsapp.data.model.LoginResponse
-import https.com.newsapp.useCase.LoginUseCase
+import https.com.newsapp.domain.usecase.LoginUseCase
 import kotlinx.coroutines.launch
 
 /**

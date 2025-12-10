@@ -1,5 +1,6 @@
-package https.com.newsapp.data
+package https.com.newsapp.data.api
 
+import https.com.newsapp.data.model.LoginRequest
 import https.com.newsapp.data.model.LoginResponse
 import retrofit2.Response
 import retrofit2.http.Body

@@ -1,4 +1,4 @@
-package https.com.newsapp.data
+package https.com.newsapp.data.model
 
 data class LoginRequest (
 

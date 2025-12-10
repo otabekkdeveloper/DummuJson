@@ -1,8 +1,8 @@
 package https.com.newsapp.data.repository
 
-import https.com.newsapp.data.AuthApi
-import https.com.newsapp.data.LoginRequest
-import https.com.newsapp.data.api.LoginRepository
+import https.com.newsapp.data.api.AuthApi
+import https.com.newsapp.data.model.LoginRequest
+import https.com.newsapp.domain.repository.LoginRepository
 import https.com.newsapp.data.model.LoginResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

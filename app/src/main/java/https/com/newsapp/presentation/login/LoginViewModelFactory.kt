@@ -2,8 +2,8 @@
 package https.com.newsapp.presentation.login
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import https.com.newsapp.SessionManager
-import https.com.newsapp.useCase.LoginUseCase
+import https.com.newsapp.core.SessionManager
+import https.com.newsapp.domain.usecase.LoginUseCase
 
 /**
  * Фабрика для создания LoginViewModel с зависимостями.

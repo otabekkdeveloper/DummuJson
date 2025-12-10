@@ -2,7 +2,7 @@ package https.com.newsapp.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import https.com.newsapp.SessionManager
+import https.com.newsapp.core.SessionManager
 import https.com.newsapp.domain.usecase.GetProductsUseCase
 
 /**

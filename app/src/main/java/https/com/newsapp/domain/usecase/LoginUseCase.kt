@@ -1,7 +1,7 @@
-package https.com.newsapp.useCase
+package https.com.newsapp.domain.usecase
 
 import https.com.newsapp.data.model.LoginResponse
-import https.com.newsapp.data.api.LoginRepository
+import https.com.newsapp.domain.repository.LoginRepository
 
 /**
  * Use Case для выполнения авторизации пользователя.

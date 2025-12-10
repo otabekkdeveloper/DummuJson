@@ -1,6 +1,5 @@
-package https.com.newsapp
+package https.com.newsapp.core
 
-import android.R
 import android.content.Context
 import android.content.SharedPreferences
 

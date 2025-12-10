@@ -9,11 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import https.com.newsapp.R
-import https.com.newsapp.SessionManager
-import https.com.newsapp.data.RetrofitInstance
+import https.com.newsapp.core.SessionManager
+import https.com.newsapp.core.RetrofitInstance
 import https.com.newsapp.data.repository.LoginRepositoryImpl
 import https.com.newsapp.databinding.FragmentLoginBinding
-import https.com.newsapp.useCase.LoginUseCase
+import https.com.newsapp.domain.usecase.LoginUseCase
 
 /**
  * Экран авторизации пользователя.
