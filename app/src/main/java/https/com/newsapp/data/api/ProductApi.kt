@@ -9,17 +9,11 @@ import retrofit2.http.Query
 
 /**
  * API интерфейс для работы с продуктами.
- * Определяет endpoints для получения списка товаров.
  */
 interface ProductApi {
 
     /**
      * Получает список продуктов с пагинацией.
-     *
-     * @param limit количество продуктов на странице
-     * @param skip количество пропускаемых продуктов (для пагинации)
-     * @param select поля для выборки (через запятую)
-     * @return Response со списком продуктов и метаданными пагинации
      */
     @GET("products")
     suspend fun getProducts(
@@ -30,14 +24,24 @@ interface ProductApi {
 
     /**
      * Получает полную информацию о конкретном продукте по ID.
-     *
-     * @param productId ID продукта
-     * @return Response с полными данными продукта
      */
     @GET("products/{id}")
     suspend fun getProductById(
         @Path("id") productId: Int
     ): Response<Product>
 
-
+    /**
+     * Поиск продуктов по запросу.
+     *
+     * @param query поисковый запрос
+     * @param limit количество результатов
+     * @param skip смещение для пагинации
+     * @return Response со списком найденных продуктов
+     */
+    @GET("products/search")
+    suspend fun searchProducts(
+        @Query("q") query: String,
+        @Query("limit") limit: Int = 10,
+        @Query("skip") skip: Int = 0
+    ): Response<ProductResponse>
 }

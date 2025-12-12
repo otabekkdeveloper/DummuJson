@@ -73,5 +73,27 @@ class ProductRepositoryImpl(
         }
     }
 
+    override suspend fun searchProducts(
+        query: String,
+        limit: Int,
+        skip: Int
+    ): Result<ProductResponse> = withContext(Dispatchers.IO) {
+        try {
+            val response = productApi.searchProducts(query = query, limit = limit, skip = skip)
+
+            if (response.isSuccessful && response.body() != null) {
+                Result.success(response.body()!!)
+            } else {
+                val errorMessage = when (response.code()) {
+                    404 -> "No products found"
+                    500 -> "Server error"
+                    else -> "Failed to search products: ${response.message()}"
+                }
+                Result.failure(Exception(errorMessage))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 
 }

@@ -18,4 +18,10 @@ interface ProductRepository {
      * Получает детальную информацию о продукте.
      */
     suspend fun getProductById(productId: Int): Result<Product>
+
+    /**
+     * Поиск продуктов по запросу.
+     */
+    suspend fun searchProducts(query: String, limit: Int, skip: Int): Result<ProductResponse>
+
 }
